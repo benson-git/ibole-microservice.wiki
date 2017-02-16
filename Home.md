@@ -4,7 +4,7 @@
 ## 微服务框架设计
 
 ### RPC框架选型和封装
-
+---
   基于gRPC的以下几大特性，选择gRPC作为微服务框架的RPC实现.
 - 高性能、通用的开源RPC框架
 - 由Google主要面向移动应用开发
@@ -26,6 +26,7 @@ gRPC-java library设计作为服务端与其他语言的客户端之间通过网
   
 
 ### 服务注册和发现设计
+---
 ![Service discovery](https://github.com/benson-git/wiki-docs/blob/master/images/server%20discovery.png)
 
 
