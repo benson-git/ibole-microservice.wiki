@@ -18,7 +18,7 @@ gRPC-java library设计作为服务端与其他语言的客户端之间通过网
 
   2）然后使用compile工具生成特定语言的执行代码，比如JAVA、C/C++、Python等。类似于thrift，为了解决跨语言问题。
 
-  3）启动一个Server端，server端通过侦听指定的port，来等待Client链接请求，通常使用Netty来构建，GRPC内置了Netty的支持。
+  3）启动一个Server端，server端通过侦听指定的port，来等待Client链接请求，通常使用Netty来构建，gRPC内置了Netty的支持。
 
   4）启动一个或者多个Client端，Client也是基于Netty，Client通过与Server建立TCP长链接，并发送请求；Request与Response均被封装成HTTP2的stream Frame，通过Netty Channel进行交互。
 
