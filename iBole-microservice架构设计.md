@@ -24,6 +24,14 @@ gRPC-java library设计作为服务端与其他语言的客户端之间通过网
 
 ### 服务注册和发现设计
 ---
+服务注册和发现采用客户端负载均衡方案。服务端实例注册自己的地址到注册中心，客户端从注册中心订阅服务提供者的地址，获取地址后，根据负载均衡实现策略进行服务路由。该负载均衡方案的负载能力和客户端进程在一起，和客户端的生命周期一致，如果负载均衡进程down了，则客户端也down了，而且只影响本身客户端，不会影响其他客户端。
+
+服务注册和发现组件使用zookeeper作为解决方案。它有如下优点：
+ 1. Curator是Netflix公司开源的一个Zookeeper客户端，与Zookeeper提供的原生客户端相比，Curator的抽象层次更高，简化了Zookeeper客户端的开发量
+ 2. 已有互联网公司(例如：Pinterest，Airbnb)使用它来进行服务注册与发现
+ 3. 支持多语言的客户端
+ 4. 通过Watcher机制实现Push模型，服务注册信息的变更能够及时通知服务消费方
+
 ![Service discovery](https://github.com/benson-git/wiki-docs/blob/master/images/server%20discovery.png)
 
 
